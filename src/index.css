@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-white: #F7F6F2;
+  --color-pure-white: #FFFFFF;
+  --color-charcoal: #252D29;
+  --color-stone: #737A75;
+  --color-sage: #7E8C7B;
+  --color-pale-sage: #E7ECE6;
+  --color-neutral-border: #E5E3DC;
+  --color-champagne: #C6A46A;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F6F2;
+    color: #252D29;
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reelScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-watch-reel {
+  display: flex;
+  width: max-content;
+  animation: reelScroll 36s linear infinite;
+}
+
+.animate-watch-reel:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-watch-reel {
+    animation: none;
+  }
+}
